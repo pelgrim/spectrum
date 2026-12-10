@@ -1,0 +1,3 @@
+# ADR 001: Local analysis engine
+
+Status: accepted. A static, offline-first instrument keeps microphone data on device, is inexpensive to host, and avoids introducing a build chain. The engine emits versioned processed frames through a subscription interface; rendering does not depend on audio capture internals. A future Rust/Axum service could implement that interface over a WebSocket carrying processed frames. Such a service needs an explicit privacy and transport design; this implementation sends no microphone audio. The initial browser analyzer uses standard Web Audio FFT snapshots rather than a custom worklet, accepting reduced control over timing and windowing in exchange for broad browser support and a small maintenance surface.
